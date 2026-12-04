@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews | Movie Rate & Review</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Movie<span>Rate</span></div>
+    <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="reviews.html" class="active">Reviews</a>
+        <a href="about.html">About Us</a>
+    </div>
+    <div class="auth-buttons" id="authButtons"></div>
+</nav>
+
+<header class="page-hero">
+    <p class="tagline">YOUR VOICE MATTERS</p>
+    <h1>Movie <span>Reviews</span></h1>
+    <p>Share your thoughts, rate your favourite movies and explore what others think.</p>
+</header>
+
+<main class="review-page">
+
+    <section class="review-form-section">
+        <div class="review-heading">
+            <h2>Write a <span>Review</span></h2>
+            <p>Watched something amazing? Tell everyone about it!</p>
+        </div>
+
+        <form id="reviewForm" class="review-card">
+            <label for="selectedMovie">Select Movie</label>
+            <select id="selectedMovie" required>
+                <option value="">Choose a movie</option>
+            </select>
+
+            <label for="rating">Your Rating</label>
+            <select id="rating" required>
+                <option value="">Select Rating</option>
+                <option value="5">★★★★★ - Excellent</option>
+                <option value="4">★★★★ - Very Good</option>
+                <option value="3">★★★ - Good</option>
+                <option value="2">★★ - Average</option>
+                <option value="1">★ - Poor</option>
+            </select>
+
+            <label for="reviewText">Your Review</label>
+            <textarea id="reviewText" rows="5"
+                placeholder="Write your movie experience here..."
+                required></textarea>
+
+            <button type="submit" id="submitBtn" class="review-submit">
+                Submit Review
+            </button>
+
+            <p id="formMessage"></p>
+        </form>
+    </section>
+
+    <section class="all-reviews-section">
+        <div class="review-heading">
+            <h2>What People <span>Say</span></h2>
+            <p>Discover opinions and experiences shared by movie lovers.</p>
+        </div>
+
+        <div id="reviewContainer" class="all-reviews">
+            <p class="empty-message">Select a movie to explore its reviews.</p>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Movie Rate & Review | Made for Movie Lovers ❤️</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
