@@ -4,7 +4,7 @@ const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
-const connection = mysql.createConnection({
+const pool = mysql.createPool({
     host: process.env.DB_HOST,
     port: process.env.DB_PORT || 4000,
     user: process.env.DB_USER,
@@ -12,15 +12,20 @@ const connection = mysql.createConnection({
     database: process.env.DB_NAME || 'test',
     ssl: {
         ca: fs.readFileSync(path.join(__dirname, 'ca.pem'))
-    }
+    },
+    waitForConnections: true,
+    connectionLimit: 5,
+    queueLimit: 0
 });
 
-connection.connect((err) => {
+pool.getConnection((err, connection) => {
     if (err) {
         console.error('TiDB connection failed:', err.message);
         return;
     }
+
     console.log('TiDB Cloud Connected Successfully!');
+    connection.release();
 });
 
-module.exports = connection;
+module.exports = pool;
