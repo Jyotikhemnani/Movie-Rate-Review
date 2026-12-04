@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:3001/api";
+const API_URL = "https://movie-rate-review-backend.vercel.app/api";
 
 let movies = [];
 let selectedMovieId = null;
