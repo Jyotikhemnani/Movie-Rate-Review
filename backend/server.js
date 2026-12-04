@@ -344,7 +344,11 @@ app.get('/api/reviews/:movieId', (req, res) => {
 
 const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-    console.log('Movie and Review APIs are ready!');
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+        console.log('Movie and Review APIs are ready!');
+    });
+}
+
+module.exports = app;
